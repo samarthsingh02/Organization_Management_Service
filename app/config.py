@@ -20,7 +20,7 @@ def get_database():
 
         # Send a ping to confirm a successful connection
         client.admin.command('ping')
-        print("✅ Pinged your deployment. You successfully connected to MongoDB!")
+        print("Pinged your deployment. You successfully connected to MongoDB!")
 
         # Return the client (or a specific database if you prefer)
         return client
