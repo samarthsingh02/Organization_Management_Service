@@ -4,3 +4,5 @@ fastapi
 uvicorn
 pydantic
 email-validator
+passlib[bcrypt]
+bcrypt==3.2.0

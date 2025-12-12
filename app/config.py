@@ -7,6 +7,7 @@ load_dotenv()
 
 # 2. Get the URI
 MONGO_URI = os.getenv("MONGO_URI")
+DB_NAME = "organization_db"
 
 
 # 3. Create a function to get the database client
@@ -23,7 +24,7 @@ def get_database():
         print("Pinged your deployment. You successfully connected to MongoDB!")
 
         # Return the client (or a specific database if you prefer)
-        return client
+        return client[DB_NAME]
     except Exception as e:
         print(f"Connection failed: {e}")
         return None
