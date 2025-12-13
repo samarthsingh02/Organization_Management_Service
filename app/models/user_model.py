@@ -18,3 +18,13 @@ class UserResponse(BaseModel):
     # This config allows Pydantic to read data even if it's not a dict
     class Config:
         from_attributes = True
+
+# 3. Schema for the Login Request
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+# 4. Schema for the Token Response
+class Token(BaseModel):
+    access_token: str
+    token_type: str

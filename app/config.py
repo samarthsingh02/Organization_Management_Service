@@ -1,4 +1,6 @@
 import os
+import truststore
+truststore.inject_into_ssl()
 from pymongo import MongoClient
 from dotenv import load_dotenv
 
@@ -25,6 +27,7 @@ def get_database():
 
         # Return the client (or a specific database if you prefer)
         return client[DB_NAME]
+
     except Exception as e:
         print(f"Connection failed: {e}")
         return None

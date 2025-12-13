@@ -1,5 +1,7 @@
-from fastapi import APIRouter, HTTPException, status
-from app.models.user_model import UserCreate, UserResponse
+from datetime import timedelta
+from fastapi import APIRouter, HTTPException, status, Depends
+from app.models.user_model import UserCreate, UserResponse, UserLogin, Token
+from app.utils.auth import verify_password, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
 from app.config import get_database
 from passlib.context import CryptContext
 
@@ -43,3 +45,33 @@ def register_user(user: UserCreate):
         "username": new_user["username"],
         "email": new_user["email"]
     }
+
+
+@router.post("/login", response_model=Token)
+def login_for_access_token(form_data: UserLogin):
+    db = get_database()
+    users_collection = db["users"]
+
+    # 1. Find user by email
+    user = users_collection.find_one({"email": form_data.email})
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password",
+        )
+
+    # 2. Verify password
+    if not verify_password(form_data.password, user["password"]):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password",
+        )
+
+    # 3. Create Access Token
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        data={"sub": user["email"]},  # We store the email in the token
+        expires_delta=access_token_expires
+    )
+
+    return {"access_token": access_token, "token_type": "bearer"}
