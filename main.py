@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.config import get_database
-from app.routes import user_routes
+from app.routes import user_routes, org_routes
 
 # 1. Define the lifespan context manager
 @asynccontextmanager
@@ -17,6 +17,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 app.include_router(user_routes.router)
+app.include_router(org_routes.router)
 
 @app.get("/")
 def read_root():
